@@ -1,29 +1,30 @@
 onepassword:
   dnsPolicy: "ClusterFirst"
-  dnsConfig: 
+  dnsConfig:
     nameservers:
       - 8.8.8.8
       - 8.8.4.4
-    searches: 
+    searches:
       - onepassword
   connect:
     annotations:
       secret.reloader.stakater.com/reload: op-credentials
     api:
       httpPort: 8080
-      httpsPort: 8443  
+      httpsPort: 8443
     applicationName: onepassword-connect
     create: true
-    credentials_base64: eyJ2ZXJpZmllciI6eyJzYWx0Ijoia3h2NzBXUTlldElKMTl3eldOaUpCQSIsImxvY2FsSGFzaCI6ImsxVWhaMjFWX3ZGT1o0bU1fLW5HaUlnSXZmdFI2UjFQMFJ0dWp6U0xhZVEifSwiZW5jQ3JlZGVudGlhbHMiOnsia2lkIjoibG9jYWxhdXRodjJrZXlraWQiLCJlbmMiOiJBMjU2R0NNIiwiY3R5IjoiYjUrandrK2pzb24iLCJpdiI6ImFfTHJCLTMzck9Sb296ZW4iLCJkYXRhIjoiMm1oU3BlbkgxaEUxb3Rrbk9SNU9sM3l4U0tVZC1Fb0pLelFkNnExeGZBcnVYN1hMVTRTS1E5Szl1SWdVbGNZcm1fdnFzUUIzWWh6alNCMjVhUXZUS2YwN191aGwwZVQwT2NWY2lpT251VDNwNVpZVDBCckM0OUZmM1MzdXhLbjkySDVESEdVazhodkJ1dkJ0SWxQSEFJU0sxMHBqMTE2UlNaSnVWZmhoX2w2UTVqS0lEYWZZTEswTzZtcFBxVWtINUVwblhRMm5KTW1KVldMdUZPd0hsOVJmajhSQnM4WW9QRUVIcWRwdmQwQmc5SHZvRm4tcWhLcHB1Y3FhVk1vSzN4eUVIS3o0cmNlbElZU2pZTk55cDB5dzlMRjFpU3puUlhmZEtYWHQwcVUxcFpXam5ENkZBZGhiVjNjcENTWTBFcDBNbktuZ2lHQkgtTFFFaHhKRDhDS3VwSWxmQmVDdk5NYkMtTWdYd01peGtpR2ZQeEU3YWV5MElSdG8xbFBSdDFEWk9RTVZHcmItTjVjZXdvekRfdlpiWUMyd1ZUa2dweGo1X003aHNQZ29IV2N4MEhTNXZ1UVpPaGNDbTYtNDV2a2Y1ME5DSmYzTV9lbm1hTU1LS2dJQ3prdTRGRlNCSFBqejdtZ0tMd0MtVVVYdk1KQ2d6NXphMWQtSER0Z2lTUU93WDlHeGZ1d1MtZlM1QU93ei1TdUZXSTRjQkNqanhjTDVaaEkyS19FUkhtUEwteVRsSVhUZHRQdlZkWksyYmFvUFdLenB3X08yNkZFWmQxcnQ0Q0x4bzFvb2dfR0hBcjF0eHBkVFp0SlFWcVdCMDh3emZzTlJEWmUyRGU5T2ZRIn0sInZlcnNpb24iOiIyIiwiZGV2aWNlVXVpZCI6ImN3amVqZHFiM3RjbXE3N2hneWRqM3Vya2hlIiwidW5pcXVlS2V5Ijp7ImFsZyI6IkEyNTZHQ00iLCJleHQiOnRydWUsImsiOiJzQ3BVTndZWjZfeEEwaWl6UkgwdXBUZ3RSMEN4XzB6UThpdGgzaVhSYU5JIiwia2V5X29wcyI6WyJlbmNyeXB0IiwiZGVjcnlwdCJdLCJrdHkiOiJvY3QiLCJraWQiOiJwNnkzc24yeG14N2ZiMm5zdmVtbTN1eG13eSJ9fQ==
+    # Override in your values: base64-encoded 1Password Connect credentials JSON (keep local only).
+    credentials_base64: changeme
     ingress:
       annotations:
-        external-dns.alpha.kubernetes.io/target: expectedbehaviors.com
+        external-dns.alpha.kubernetes.io/target: example.com
         nginx.ingress.kubernetes.io/enable-global-auth: "false"
       enabled: true
       ingressClassName: nginx
       hosts:
-        - host: onepassword.expectedbehaviors.com
-        - host: onepassword-connect.expectedbehaviors.com
+        - host: onepassword.example.com
+        - host: onepassword-connect.example.com
       paths: [/]
       pathType: Prefix
     tls:
@@ -34,8 +35,9 @@ onepassword:
     autoRestart: true
     create: true
     pollingInterval: 60
-    token: 
+    token:
       key: token
       name: onepassword-token
-      value: eyJhbGciOiJFUzI1NiIsImtpZCI6ImplZjRsaWltczM2bmF5NmwyNGlyaXFzN3VlIiwidHlwIjoiSldUIn0.eyIxcGFzc3dvcmQuY29tL2F1dWlkIjoiR0NJSkVCQTJWVkhGRFBBNTVZNVFaUFBQRUEiLCIxcGFzc3dvcmQuY29tL3Rva2VuIjoiNE5QSVM4RmxLemlrWERwYjhNS0ZsRVkxaVl2NGVDSXYiLCIxcGFzc3dvcmQuY29tL2Z0cyI6WyJ2YXVsdGFjY2VzcyJdLCIxcGFzc3dvcmQuY29tL3Z0cyI6W3sidSI6Ijd1ZmpneGluaXFxMjY0bndvYjNrZG5oY2g0IiwiYSI6NDh9LHsidSI6IjJrZGlpYW5uY2loZW1wMmx4dGNpNHVwd3ptIiwiYSI6NDh9LHsidSI6InJrb2FzbWRoZW91ZHM2N3FncDM3cDdnbDVpIiwiYSI6NDh9XSwiYXVkIjpbImNvbS4xcGFzc3dvcmQuY29ubmVjdCJdLCJzdWIiOiJLVkhCM0lWNUlaQ0JSQTZYNTY1M1dOVlZFTSIsImlhdCI6MTczMDY3ODMwNSwiaXNzIjoiY29tLjFwYXNzd29yZC5iNSIsImp0aSI6ImVmbjdkZmxkNnJnZTNpa3BmcmF2am40ZHQ0In0.5GS1iDXGSbYKAyeyqa6NStzN5jwQlxC4UNiRPGV6QTP6RB2etXh9OKr5VZDOmruVCGIJGKF5BirysQsf8PtJHg
+      # Override in your values: 1Password Connect operator service account token.
+      value: changeme
     version: latest
