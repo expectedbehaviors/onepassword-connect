@@ -1,0 +1,9 @@
+apiVersion: v1
+description: Secret Management with OnePassword
+name: onepassword-connect
+version: 1.14.6
+dependencies:
+  - name: onepassword-connect
+    alias: onepassword
+    version: 1.14.5 #1.16.0 #v1.14.3
+    repository: https://jd4883.github.io/helm-charts/ #https://1password.github.io/connect-helm-charts # https://jd4883.github.io/helm-charts/
