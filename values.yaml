@@ -1,43 +1,40 @@
-onepassword:
-  dnsPolicy: "ClusterFirst"
-  dnsConfig:
-    nameservers:
-      - 8.8.8.8
-      - 8.8.4.4
-    searches:
-      - onepassword
-  connect:
+# Baseline 1Password Connect. Override credentials_base64, operator token, and ingress hosts in your values.
+# Never commit real credentials to a public chart — supply via private values or ExternalSecrets.
+
+connect:
+  create: true
+  applicationName: onepassword-connect
+  annotations:
+    secret.reloader.stakater.com/reload: op-credentials
+  api:
+    httpPort: 8080
+    httpsPort: 8443
+  # Override in your values: base64-encoded 1Password Connect credentials JSON.
+  credentials_base64: changeme
+  ingress:
+    enabled: true
+    ingressClassName: nginx
     annotations:
-      secret.reloader.stakater.com/reload: op-credentials
-    api:
-      httpPort: 8080
-      httpsPort: 8443
-    applicationName: onepassword-connect
-    create: true
-    # Override in your values: base64-encoded 1Password Connect credentials JSON (keep local only).
-    credentials_base64: changeme
-    ingress:
-      annotations:
-        external-dns.alpha.kubernetes.io/target: example.com
-        nginx.ingress.kubernetes.io/enable-global-auth: "false"
-      enabled: true
-      ingressClassName: nginx
-      hosts:
-        - host: onepassword.example.com
-        - host: onepassword-connect.example.com
-      paths: [/]
-      pathType: Prefix
-    tls:
-      enabled: false
-  operator:
-    annotations:
-      secret.reloader.stakater.com/reload: onepassword-token
-    autoRestart: true
-    create: true
-    pollingInterval: 60
-    token:
-      key: token
-      name: onepassword-token
-      # Override in your values: 1Password Connect operator service account token.
-      value: changeme
-    version: latest
+      external-dns.alpha.kubernetes.io/target: example.com
+      nginx.ingress.kubernetes.io/enable-global-auth: "false"
+    hosts:
+      - host: onepassword.example.com
+        paths:
+          - /
+      - host: onepassword-connect.example.com
+        paths:
+          - /
+    pathType: Prefix
+    tls: []
+
+operator:
+  create: true
+  autoRestart: true
+  pollingInterval: 60
+  annotations:
+    secret.reloader.stakater.com/reload: onepassword-token
+  token:
+    name: onepassword-token
+    key: token
+    # Override in your values: 1Password Connect operator service account token.
+    value: changeme

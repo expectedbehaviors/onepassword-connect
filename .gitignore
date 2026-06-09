@@ -1,4 +1,3 @@
-**/.terraform
-**/.terraform.lock.hcl
-**/charts
-**/*.lock
+Chart.lock
+charts/*.tgz
+1password-credentials.json
