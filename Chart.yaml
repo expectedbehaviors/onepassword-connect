@@ -1,0 +1,18 @@
+apiVersion: v2
+name: onepassword-connect
+description: 1Password Connect server and operator for Kubernetes secret management.
+type: application
+version: 1.0.0
+appVersion: "2.4.1"
+kubeVersion: ">=1.22.0-0"
+keywords:
+  - onepassword
+  - secrets
+  - connect
+  - operator
+sources:
+  - https://github.com/1Password/connect-helm-charts
+dependencies:
+  - name: connect
+    version: "2.4.1"
+    repository: https://1password.github.io/connect-helm-charts

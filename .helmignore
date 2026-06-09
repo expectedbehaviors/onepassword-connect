@@ -1,0 +1,3 @@
+# Exclude from chart package
+Chart.lock
+1password-credentials.json
